@@ -1,16 +1,30 @@
 <p align="center"><img src="Assets/SightLoop.png" width="92" alt="SightLoop"></p>
 <h1 align="center">SightLoop</h1>
-<p align="center"><b>A Mac agent you can interrupt and redirect as it works.</b></p>
+<p align="center"><b>Give AI the mouse. Keep the last word.</b></p>
 <p align="center"><a href="https://github.com/violet4310/SightLoop/releases/latest">Download for Apple Silicon</a> · <a href="README.zh-CN.md">简体中文</a> · <a href="LICENSE">MIT</a></p>
+
+Inspired by **Skydive**, we wanted to see how far we could get with an off-the-shelf vision model. Could you steer an AI working on your Mac as naturally as you'd redirect a teammate sitting next to you?
+
+**SightLoop** lives in a floating bar. It sees your screen and uses your mouse and keyboard. The first click can land while the model is still streaming the next move. Change your mind? Press **⌃⌥Space**, type a correction and let it pick up from there.
+
+## At 1.29 s it clicked. At 1.30 s we changed our minds.
 
 > “Write Friday at 3 PM in the orange note. Include the number on screen.”<br>
 > “Wait. Use the teal note, Saturday at 10 AM. Leave orange blank.”
 
 ![SightLoop switches notes after an interruption, then checks the time and on-screen number](docs/interrupt.gif)
 
-At **1.29 s** the agent clicked orange. The test interrupted it at **1.30 s**. It switched to teal, typed the revised time and the number it saw, and verified the result at **4.34 s**.
+**The hard part was leaving the orange note blank.** The cursor was already there. One more step from the old plan would put the text in the wrong place. SightLoop dropped the old plan, looked again, switched to teal and typed “周六 10:00 · 3449”. By **4.34 s**, both notes passed the check.
 
-This was one DeepSeek Flash run on a simulated canvas. The harness injects the correction after the first click and checks both notes independently. Playback is slowed for readability. [Reproduce the demo](Examples/README.md).
+These are timestamps from one DeepSeek Flash run on a simulated canvas. The random number appeared only on screen. A script injected the correction after the first click and checked both notes independently. Playback is slowed for readability. [Run it yourself](Examples/README.md).
+
+## How does a Mac act while the model is still thinking?
+
+- **Watch locally at up to 30 FPS.** Send snapshots on demand, with a closer crop when the model needs to read fine print.
+- **Think and act in parallel.** The first validated action can run as the next one streams in. A major screen change triggers a fresh look. An interruption invalidates late replies.
+- **Work across apps with pixels, clicks and keystrokes.** No per-app scripts. Swap models by implementing the [Brain protocol](Sources/LoopCore/Contracts.swift).
+
+Native Swift 6 · Zero third-party dependencies · MIT licensed
 
 ## Try it in a minute
 
