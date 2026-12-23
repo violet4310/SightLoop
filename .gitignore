@@ -1,0 +1,11 @@
+.build/
+.swiftpm/
+dist/
+.DS_Store
+.env*
+.local/
+VERIFICATION.md
+*.p12
+*.pem
+*.key
+*.mobileprovision

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+    <key>CFBundleDevelopmentRegion</key><string>zh_CN</string>
+    <key>CFBundleIconFile</key><string>SightLoop.icns</string>
+    <key>CFBundleName</key><string>SightLoop</string>
+    <key>CFBundleDisplayName</key><string>SightLoop</string>
+    <key>CFBundleIdentifier</key><string>local.sightloop.desktop</string>
+    <key>CFBundleExecutable</key><string>SightLoop</string>
+    <key>CFBundlePackageType</key><string>APPL</string>
+    <key>CFBundleShortVersionString</key><string>0.3.0</string>
+    <key>CFBundleVersion</key><string>3</string>
+    <key>LSMinimumSystemVersion</key><string>14.0</string>
+    <key>NSHighResolutionCapable</key><true/>
+    <key>NSScreenCaptureUsageDescription</key><string>仅在真实任务运行时观察主屏幕，并按推理需要把选中的画面发送给 DeepSeek。</string>
+</dict>
+</plist>

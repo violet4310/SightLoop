@@ -1,0 +1,6 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")"
+# 让受限工作区复用自己的模块缓存，不污染用户缓存。
+export CLANG_MODULE_CACHE_PATH="$PWD/.build/modules"
+exec swift "$@" --cache-path "$PWD/.build/cache"
